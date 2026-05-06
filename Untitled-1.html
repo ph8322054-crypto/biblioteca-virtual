@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Virtual</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d1b2a;
+      color: #fff;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(to right, #000, #0944e5);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+    h1 { font-size: 2.3em; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 1.1em;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #7eb3ff; }
+
+    .search-container {
+      flex: 1;
+      max-width: 400px;
+    }
+    #searchInput {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      background: #162540;
+      color: #fff;
+      font-size: 1.05em;
+    }
+    #searchInput:focus {
+      outline: none;
+      background: #1e3357;
+      box-shadow: 0 0 0 3px rgba(9, 68, 229, 0.5);
+    }
+
+    .container { padding: 40px 5%; }
+    .section { margin-bottom: 70px; }
+    h2 {
+      color: #4d8bff;
+      margin-bottom: 25px;
+      font-size: 2.2em;
+      text-align: center;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+    .card {
+      width: 230px;
+      background: #112240;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .card:hover {
+      transform: scale(1.08);
+      box-shadow: 0 15px 30px rgba(9, 68, 229, 0.5);
+    }
+    .card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
+    .info {
+      padding: 15px;
+      text-align: center;
+    }
+    .info h3 {
+      font-size: 1.15em;
+      margin-bottom: 8px;
+      min-height: 50px;
+    }
+    .info p {
+      font-size: 0.92em;
+      color: #ccc;
+      margin-bottom: 15px;
+      height: 85px;
+      overflow: hidden;
+    }
+    .btn-ler {
+      background: #0944e5;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1em;
+      transition: background 0.3s;
+    }
+    .btn-ler:hover {
+      background: #2a62ff;
+    }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #000;
+      margin-top: 50px;
+      font-size: 0.95em;
+    }
+    .no-results {
+      text-align: center;
+      font-size: 1.3em;
+      color: #4d8bff;
+      margin: 40px auto;
+      display: none;
+    }
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: center; }
+      .search-container { max-width: 90%; }
+      .card { width: 190px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <h1>📚 Biblioteca Virtual</h1>
+      <nav>
+        <a href="#home">Início</a>
+        <a href="#romance">Romance</a>
+        <a href="#brasileiros">Clássicos Brasileiros</a>
+        <a href="#aventura">Aventura & Fantasia</a>
+      </nav>
+    </div>
+    
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="🔍 Buscar por título ou autor...">
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Início -->
+    <section id="home" class="section">
+      <h2>Bem-vindo à Biblioteca Virtual</h2>
+      <p style="text-align:center; max-width:900px; margin:0 auto 50px; font-size:1.1em;">
+        Explore clássicos da literatura mundial e brasileira, todos gratuitos.<br>
+        Use a barra de pesquisa acima para encontrar livros rapidamente.
+      </p>
+      <div class="cards">
+        <div class="card" data-title="Orgulho e Preconceito" data-author="Jane Austen">
+          <img src="https://covers.openlibrary.org/b/id/8269686-L.jpg" alt="Orgulho e Preconceito">
+          <div class="info">
+            <h3>Orgulho e Preconceito</h3>
+            <p>Jane Austen — Uma das maiores histórias de amor da literatura inglesa.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/1342.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Romance -->
+    <section id="romance" class="section">
+      <h2>Romance</h2>
+      <div class="cards">
+        <div class="card" data-title="Orgulho e Preconceito" data-author="Jane Austen">
+          <img src="https://covers.openlibrary.org/b/id/8269686-L.jpg" alt="Orgulho e Preconceito">
+          <div class="info">
+            <h3>Orgulho e Preconceito</h3>
+            <p>Jane Austen (1813). Elizabeth Bennet e o orgulhoso Sr. Darcy.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/1342.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+        <div class="card" data-title="Senhora" data-author="José de Alencar">
+          <img src="https://covers.openlibrary.org/b/id/1000000-L.jpg" alt="Senhora">
+          <div class="info">
+            <h3>Senhora</h3>
+            <p>José de Alencar. Amor, dinheiro e independência feminina.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/67831.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+        <div class="card" data-title="Jane Eyre" data-author="Charlotte Brontë">
+          <img src="https://covers.openlibrary.org/b/id/123456-L.jpg" alt="Jane Eyre">
+          <div class="info">
+            <h3>Jane Eyre</h3>
+            <p>Charlotte Brontë. Uma governanta corajosa e seu amor proibido.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/1260.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+        <div class="card" data-title="O Morro dos Ventos Uivantes" data-author="Emily Brontë">
+          <img src="https://covers.openlibrary.org/b/id/12345-L.jpg" alt="O Morro dos Ventos Uivantes">
+          <div class="info">
+            <h3>O Morro dos Ventos Uivantes</h3>
+            <p>Emily Brontë. Paixão intensa e vingança na charneca.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/768.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clássicos Brasileiros -->
+    <section id="brasileiros" class="section">
+      <h2>Clássicos Brasileiros</h2>
+      <div class="cards">
+        <div class="card" data-title="Dom Casmurro" data-author="Machado de Assis">
+          <img src="https://covers.openlibrary.org/b/id/8260000-L.jpg" alt="Dom Casmurro">
+          <div class="info">
+            <h3>Dom Casmurro</h3>
+            <p>Machado de Assis. Ciúme, traição e dúvida eterna.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/55752.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+        <div class="card" data-title="Iracema" data-author="José de Alencar">
+          <img src="https://covers.openlibrary.org/b/id/67740-L.jpg" alt="Iracema">
+          <div class="info">
+            <h3>Iracema</h3>
+            <p>José de Alencar. O romance indianista brasileiro.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/67740.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+        <div class="card" data-title="O Guarani" data-author="José de Alencar">
+          <img src="https://covers.openlibrary.org/b/id/67724-L.jpg" alt="O Guarani">
+          <div class="info">
+            <h3>O Guarani</h3>
+            <p>José de Alencar. Aventura e amor na selva brasileira.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/67724.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+        <div class="card" data-title="Memórias Póstumas de Brás Cubas" data-author="Machado de Assis">
+          <img src="https://covers.openlibrary.org/b/id/1234567-L.jpg" alt="Memórias Póstumas">
+          <div class="info">
+            <h3>Memórias Póstumas de Brás Cubas</h3>
+            <p>Machado de Assis. Uma obra-prima da literatura brasileira.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/54829.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aventura e Fantasia -->
+    <section id="aventura" class="section">
+      <h2>Aventura & Fantasia</h2>
+      <div class="cards">
+        <div class="card" data-title="Alice no País das Maravilhas" data-author="Lewis Carroll">
+          <img src="https://covers.openlibrary.org/b/id/123789-L.jpg" alt="Alice">
+          <div class="info">
+            <h3>Alice no País das Maravilhas</h3>
+            <p>Lewis Carroll. Aventuras absurdas no País das Maravilhas.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/11.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+        <div class="card" data-title="A Volta ao Mundo em 80 Dias" data-author="Júlio Verne">
+          <img src="https://covers.openlibrary.org/b/id/103-L.jpg" alt="Volta ao Mundo">
+          <div class="info">
+            <h3>A Volta ao Mundo em 80 Dias</h3>
+            <p>Júlio Verne. A ousada viagem de Phileas Fogg.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/103.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+        <div class="card" data-title="20 Mil Léguas Submarinas" data-author="Júlio Verne">
+          <img src="https://covers.openlibrary.org/b/id/123-L.jpg" alt="20 Mil Léguas">
+          <div class="info">
+            <h3>20 Mil Léguas Submarinas</h3>
+            <p>Júlio Verne. A incrível viagem do Capitão Nemo.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/2488.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+        <div class="card" data-title="O Hobbit" data-author="J.R.R. Tolkien">
+          <img src="https://covers.openlibrary.org/b/id/456-L.jpg" alt="O Hobbit">
+          <div class="info">
+            <h3>O Hobbit</h3>
+            <p>J.R.R. Tolkien. A jornada de Bilbo Bolseiro.</p>
+            <button class="btn-ler" onclick="window.open('https://www.gutenberg.org/ebooks/19337.txt.utf-8', '_blank')">Ler</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="noResults" class="no-results">Nenhum livro encontrado com essa busca 😕</div>
+
+  </div>
+
+  <footer>
+    <p>Biblioteca Virtual - Atividade Escolar © 2026 | Todos os livros são de domínio público e gratuitos</p>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.card');
+    const noResults = document.getElementById('noResults');
+
+    searchInput.addEventListener('input', () => {
+      const term = searchInput.value.toLowerCase().trim();
+      let found = 0;
+
+      cards.forEach(card => {
+        const title = card.getAttribute('data-title').toLowerCase();
+        const author = card.getAttribute('data-author').toLowerCase();
+
+        if (title.includes(term) || author.includes(term)) {
+          card.style.display = 'block';
+          found++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      noResults.style.display = (found === 0 && term !== '') ? 'block' : 'none';
+    });
+  </script>
+
+</body>
+</html>
